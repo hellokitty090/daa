@@ -1,0 +1,7 @@
+Run these commands in Windows CMD from the directory where you want the Set 2 folder:
+
+if not exist "Set 2" mkdir "Set 2"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%202/answers.md" -o "Set 2\answers.md"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%202/tcp_client.c" -o "Set 2\tcp_client.c"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%202/udp_client.c" -o "Set 2\udp_client.c"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%202/udp_daytime_server.c" -o "Set 2\udp_daytime_server.c"

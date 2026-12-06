@@ -1,0 +1,7 @@
+Run these commands in Windows CMD from the directory where you want the Set 4 folder:
+
+if not exist "Set 4" mkdir "Set 4"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%204/answers.md" -o "Set 4\answers.md"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%204/tcp_client.c" -o "Set 4\tcp_client.c"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%204/udp_client.c" -o "Set 4\udp_client.c"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%204/udp_echo_server.c" -o "Set 4\udp_echo_server.c"

@@ -1,0 +1,7 @@
+Run these commands in Windows CMD from the directory where you want the Set 3 folder:
+
+if not exist "Set 3" mkdir "Set 3"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%203/answers.md" -o "Set 3\answers.md"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%203/udp_client.c" -o "Set 3\udp_client.c"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%203/tcp_client.c" -o "Set 3\tcp_client.c"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%203/tcp_echo_server.c" -o "Set 3\tcp_echo_server.c"

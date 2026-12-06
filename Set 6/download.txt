@@ -1,0 +1,6 @@
+Run these commands in Windows CMD from the directory where you want the Set 6 folder:
+
+if not exist "Set 6" mkdir "Set 6"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%206/answers.md" -o "Set 6\answers.md"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%206/tcp_client.c" -o "Set 6\tcp_client.c"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%206/tcp_echo_concurrent_server.c" -o "Set 6\tcp_echo_concurrent_server.c"

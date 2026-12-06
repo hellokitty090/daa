@@ -1,0 +1,7 @@
+Run these commands in Windows CMD from the directory where you want the Set 5 folder:
+
+if not exist "Set 5" mkdir "Set 5"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%205/answers.md" -o "Set 5\answers.md"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%205/udp_client.c" -o "Set 5\udp_client.c"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%205/tcp_client.c" -o "Set 5\tcp_client.c"
+curl.exe -fL "https://raw.githubusercontent.com/hellokitty090/daa/master/Set%205/tcp_echo_server.c" -o "Set 5\tcp_echo_server.c"
