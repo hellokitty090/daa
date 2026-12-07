@@ -1,66 +1,48 @@
-#include <arpa/inet.h>
-#include <errno.h>
-#include <netinet/in.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/socket.h>
-#include <sys/time.h>
-#include <unistd.h>
-
-int main(int argc, char **argv)
+  
+    /*CLIENT PROGRAM*/
+#include<stdio.h>
+#include<stdlib.h>
+#include<sys/socket.h>
+#include<netinet/in.h>
+#include<sys/types.h>
+#include<string.h>
+int main(int argc,char* argv[])
 {
-    struct sockaddr_in server = {0};
-    struct timeval timeout = {5, 0};
-    char reply[4096];
-    const char *message;
-    char *end = NULL;
-    unsigned long port;
-    ssize_t received;
-    int sock;
-
-    if (argc < 3 || argc > 4) {
-        fprintf(stderr, "Usage: %s IPv4-address port [message]\n", argv[0]);
-        return 2;
-    }
-    errno = 0;
-    port = strtoul(argv[2], &end, 10);
-    if (errno != 0 || end == argv[2] || *end != '\0' || port == 0 || port > 65535) {
-        fprintf(stderr, "Invalid port: %s\n", argv[2]);
-        return 2;
-    }
-    if (inet_pton(AF_INET, argv[1], &server.sin_addr) != 1) {
-        fprintf(stderr, "Invalid IPv4 address: %s\n", argv[1]);
-        return 2;
-    }
-    message = argc == 4 ? argv[3] : "hello";
-    server.sin_family = AF_INET;
-    server.sin_port = htons((unsigned short)port);
-    sock = socket(AF_INET, SOCK_DGRAM, 0);
-    if (sock < 0) {
-        perror("socket");
-        return 1;
-    }
-    if (setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)) < 0) {
-        perror("setsockopt");
-        close(sock);
-        return 1;
-    }
-    if (sendto(sock, message, strlen(message), 0,
-               (struct sockaddr *)&server, sizeof(server)) < 0) {
-        perror("sendto");
-        close(sock);
-        return 1;
-    }
-    received = recvfrom(sock, reply, sizeof(reply), 0, NULL, NULL);
-    if (received < 0) {
-        perror("recvfrom");
-        close(sock);
-        return 1;
-    }
-    printf("Reply (%zd bytes): ", received);
-    fwrite(reply, 1, (size_t)received, stdout);
-    putchar('\n');
-    close(sock);
-    return 0;
+struct sockaddr_in s,c; //sockets for server and client
+int rval,sockid,slen;
+char m1[20],m2[20];
+system("clear");
+if(argc<3)
+{
+printf("\nUSAGE : %s IP-Address Port#\n",argv[0]);
+exit(1);
+}
+sockid=socket(AF_INET,SOCK_DGRAM,0);
+if(sockid==-1)
+{
+perror("SOCK-CRE-ERR:");
+exit(1);
+} Computer Networks Lab
+s.sin_family=AF_INET;
+s.sin_addr.s_addr=inet_addr(argv[1]);
+s.sin_port=htons(atoi(argv[2]));
+printf("\nEnter the request message : ");
+scanf("%s",m1);
+slen=sizeof(s);
+rval=sendto(sockid,m1,sizeof(m1),0,(struct sockaddr*)&s,slen);
+if(rval==-1)
+{
+perror("MSG-SEND-ERR:");
+exit(1);
+}
+printf("\nMessage sent successfully\n");
+strncpy(m2," ",20);
+rval=recvfrom(sockid,m2,sizeof(m2),0,(struct sockaddr*)&s,&slen);
+if(rval==-1)
+{
+perror("MSG-RCV-ERR:");
+exit(1);
+}
+printf("\nMessage received is : %s\n",m2);
+close(sockid);
 }
