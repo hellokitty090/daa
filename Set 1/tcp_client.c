@@ -1,92 +1,68 @@
-#include <arpa/inet.h>
-#include <errno.h>
-#include <netinet/in.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/socket.h>
-#include <sys/time.h>
-#include <unistd.h>
-
-int main(int argc, char **argv)
+/*SERVER PROGRAM*/
+#include<stdio.h>
+#include<stdlib.h>
+#include<sys/types.h>
+#include<sys/socket.h>
+#include<netinet/in.h> Computer Networks Lab
+int main(int argc,char*argv[])
 {
-    struct sockaddr_in server = {0};
-    struct timeval timeout = {3, 0};
-    char reply[4096];
-    char *end = NULL;
-    unsigned long port;
-    int sock;
-    ssize_t count;
-    size_t total = 0;
-
-    if (argc < 3 || argc > 4) {
-        fprintf(stderr, "Usage: %s IPv4-address port [message]\n", argv[0]);
-        return 2;
-    }
-
-    errno = 0;
-    port = strtoul(argv[2], &end, 10);
-    if (errno != 0 || end == argv[2] || *end != '\0' || port == 0 || port > 65535) {
-        fprintf(stderr, "Invalid port: %s\n", argv[2]);
-        return 2;
-    }
-    if (inet_pton(AF_INET, argv[1], &server.sin_addr) != 1) {
-        fprintf(stderr, "Invalid IPv4 address: %s\n", argv[1]);
-        return 2;
-    }
-
-    server.sin_family = AF_INET;
-    server.sin_port = htons((unsigned short)port);
-    sock = socket(AF_INET, SOCK_STREAM, 0);
-    if (sock < 0) {
-        perror("socket");
-        return 1;
-    }
-    if (setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)) < 0) {
-        perror("setsockopt");
-        close(sock);
-        return 1;
-    }
-    if (connect(sock, (struct sockaddr *)&server, sizeof(server)) < 0) {
-        perror("connect");
-        close(sock);
-        return 1;
-    }
-    if (argc == 4) {
-        size_t sent = 0;
-        size_t length = strlen(argv[3]);
-        while (sent < length) {
-            ssize_t n = send(sock, argv[3] + sent, length - sent, 0);
-            if (n < 0) {
-                perror("send");
-                close(sock);
-                return 1;
-            }
-            sent += (size_t)n;
-        }
-        if (shutdown(sock, SHUT_WR) < 0) {
-            perror("shutdown");
-            close(sock);
-            return 1;
-        }
-    }
-
-    while (total < sizeof(reply) &&
-           (count = recv(sock, reply, sizeof(reply), 0)) > 0) {
-        fwrite(reply, 1, (size_t)count, stdout);
-        total += (size_t)count;
-    }
-    if (count < 0) {
-        if (argc != 3 || total == 0 ||
-            (errno != EAGAIN && errno != EWOULDBLOCK)) {
-            perror("recv");
-            close(sock);
-            return 1;
-        }
-    }
-    if (argc == 4 || count == 0) {
-        putchar('\n');
-    }
-    close(sock);
-    return 0;
+int sid,sid1,rval;// sid is half association. sid1 is full association
+struct sockaddr_in s,c;
+char buffer[20];
+int clen; //accept() uses value-result parameter
+system("clear");
+if(argc<3)
+{
+printf("\nUSAGE : %s IP_ADDRESS PORT#\n",argv[0]);
+exit(0);
+}
+sid=socket(AF_INET,SOCK_STREAM,0);
+if(sid==-1)
+{
+perror("SOCK-CRE-ERR:");
+exit(1);
+}
+/*DEFINING NAME OF THE SERVICE*/
+s.sin_family=AF_INET;
+s.sin_addr.s_addr=inet_addr(argv[1]);
+s.sin_port=htons(atoi(argv[2]));
+/*BIND SOCKET- indicates the process that is listening*/
+rval=bind(sid,(struct sockaddr*)&s,sizeof(s));
+if(rval==-1)
+{
+perror("BIND-ERR:");
+close(sid);
+exit(1);
+}
+rval=listen(sid,5);//range : 1-5
+if(rval==-1)
+{
+perror("LISTEN-ERR:");
+close(sid); Computer Networks Lab
+exit(1);
+}
+clen=sizeof(c);
+sid1=accept(sid,(struct sockaddr*)&c,&clen);
+/*sid1 is a full association tuple and has information of client,server and communication
+protocol i.e serving socket*/
+rval=recv(sid1,buffer,sizeof(buffer),0);
+if(rval==-1)
+{
+perror("MSG-RCV-ERR:");
+}
+else
+{
+printf("\nClient request is %s\n",buffer);
+}
+rval=send(sid1,buffer,sizeof(buffer),0);
+if(rval==-1)
+{
+perror("MSG-SND-ERR:");
+}
+else
+{
+printf("\nResponse sent\n");
+}
+close(sid);
+close(sid1);
 }
