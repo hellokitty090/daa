@@ -1,89 +1,67 @@
-#include <arpa/inet.h>
-#include <errno.h>
-#include <netinet/in.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/socket.h>
-#include <unistd.h>
-
-static int echo_client(int client)
+#include<stdio.h>
+#include<stdlib.h>
+#include<sys/types.h>
+#include<sys/socket.h>
+#include<netinet/in.h> Computer Networks Lab
+int main(int argc,char*argv[])
 {
-    char buffer[4096];
-    ssize_t received;
-
-    while ((received = recv(client, buffer, sizeof(buffer), 0)) > 0) {
-        size_t sent = 0;
-        while (sent < (size_t)received) {
-            ssize_t n = send(client, buffer + sent, (size_t)received - sent, 0);
-            if (n < 0) {
-                if (errno == EINTR) {
-                    continue;
-                }
-                perror("send");
-                return -1;
-            }
-            sent += (size_t)n;
-        }
-    }
-    if (received < 0) {
-        perror("recv");
-        return -1;
-    }
-    return 0;
+int sid,sid1,rval;// sid is half association. sid1 is full association
+struct sockaddr_in s,c;
+char buffer[20];
+int clen; //accept() uses value-result parameter
+system("clear");
+if(argc<3)
+{
+printf("\nUSAGE : %s IP_ADDRESS PORT#\n",argv[0]);
+exit(0);
 }
-
-int main(int argc, char **argv)
+sid=socket(AF_INET,SOCK_STREAM,0);
+if(sid==-1)
 {
-    struct sockaddr_in address = {0};
-    char *end = NULL;
-    unsigned long port;
-    int listener;
-
-    if (argc != 3) {
-        fprintf(stderr, "Usage: %s bind-IPv4-address port\n", argv[0]);
-        return 2;
-    }
-    errno = 0;
-    port = strtoul(argv[2], &end, 10);
-    if (errno != 0 || end == argv[2] || *end != '\0' || port == 0 || port > 65535) {
-        fprintf(stderr, "Invalid port: %s\n", argv[2]);
-        return 2;
-    }
-    if (inet_pton(AF_INET, argv[1], &address.sin_addr) != 1) {
-        fprintf(stderr, "Invalid IPv4 address: %s\n", argv[1]);
-        return 2;
-    }
-    address.sin_family = AF_INET;
-    address.sin_port = htons((unsigned short)port);
-
-    listener = socket(AF_INET, SOCK_STREAM, 0);
-    if (listener < 0) {
-        perror("socket");
-        return 1;
-    }
-    if (bind(listener, (struct sockaddr *)&address, sizeof(address)) < 0) {
-        perror("bind");
-        close(listener);
-        return 1;
-    }
-    if (listen(listener, 5) < 0) {
-        perror("listen");
-        close(listener);
-        return 1;
-    }
-    printf("Iterative echo server listening on %s:%lu\n", argv[1], port);
-    for (;;) {
-        int client = accept(listener, NULL, NULL);
-        if (client < 0) {
-            if (errno == EINTR) {
-                continue;
-            }
-            perror("accept");
-            close(listener);
-            return 1;
-        }
-        (void)echo_client(client);
-        close(client);
-    }
+perror("SOCK-CRE-ERR:");
+exit(1);
+}
+/*DEFINING NAME OF THE SERVICE*/
+s.sin_family=AF_INET;
+s.sin_addr.s_addr=inet_addr(argv[1]);
+s.sin_port=htons(atoi(argv[2]));
+/*BIND SOCKET- indicates the process that is listening*/
+rval=bind(sid,(struct sockaddr*)&s,sizeof(s));
+if(rval==-1)
+{
+perror("BIND-ERR:");
+close(sid);
+exit(1);
+}
+rval=listen(sid,5);//range : 1-5
+if(rval==-1)
+{
+perror("LISTEN-ERR:");
+close(sid); Computer Networks Lab
+exit(1);
+}
+clen=sizeof(c);
+sid1=accept(sid,(struct sockaddr*)&c,&clen);
+/*sid1 is a full association tuple and has information of client,server and communication
+protocol i.e serving socket*/
+rval=recv(sid1,buffer,sizeof(buffer),0);
+if(rval==-1)
+{
+perror("MSG-RCV-ERR:");
+}
+else
+{
+printf("\nClient request is %s\n",buffer);
+}
+rval=send(sid1,buffer,sizeof(buffer),0);
+if(rval==-1)
+{
+perror("MSG-SND-ERR:");
+}
+else
+{
+printf("\nResponse sent\n");
+}
+close(sid);
+close(sid1);
 }
