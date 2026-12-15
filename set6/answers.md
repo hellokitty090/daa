@@ -10,7 +10,7 @@ prints the characters sent by the server. Save the source as `tcp_client.c`.
 ```sh
 gcc -Wall -Wextra -o tcp_client tcp_client.c
 ./tcp_client 127.0.0.1 19
-```
+```where i
 
 Port 19 is commonly disabled. Use only the instructor-provided lab host or a
 local test service.

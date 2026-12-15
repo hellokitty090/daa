@@ -1,36 +1,28 @@
+public class q {
+    static int partition(int[] a, int low, int high) {
+        int pivot = a[high];
+        int i = low - 1;
 
-package quicksort;
-
-public class QuickSort {
-    int partition(int[] a, int m, int p) {
-        int pivot = a[m];
-        int i = m;
-        int j = p;
-
-        do {
-            do {
+        for (int j = low; j < high; j++) {
+            if (a[j] < pivot) {
                 i++;
-            } while (i < p && a[i] < pivot);
 
-            do {
-                j--;
-            } while (j >= m && a[j] > pivot);
-
-            if (i < j) {
                 int temp = a[i];
                 a[i] = a[j];
                 a[j] = temp;
             }
-        } while (i < j);
+        }
 
-        a[m] = a[j];
-        a[j] = pivot;
-        return j;
+        int temp = a[i + 1];
+        a[i + 1] = a[high];
+        a[high] = temp;
+
+        return i + 1;
     }
 
     void quicksort(int[] a, int low, int high) {
         if (low < high) {
-            int j = partition(a, low, high + 1);
+            int j = partition(a, low, high);
 
             System.out.println("Partitioning element Position is: " + j);
             System.out.println("\nLeft Recursive Call - values of : low = " + low
@@ -52,7 +44,7 @@ public class QuickSort {
     }
 
     public static void main(String[] args) {
-        QuickSort qs = new QuickSort();
+        q qs = new q();
         int[] elements = {10, 7, 8, 9, 1, 5};
 
         int n = elements.length;
