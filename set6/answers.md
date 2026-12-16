@@ -1,39 +1,3 @@
-# Computer Networks Lab - Set 6
-
-> The C socket programs use POSIX APIs; compile and run them in Linux or WSL.
-
-## 1. TCP character-generation client on the well-known port
-
-The client connects to the TCP Character Generator service (port 19) and
-prints the characters sent by the server. Save the source as `tcp_client.c`.
-
-```sh
-gcc -Wall -Wextra -o tcp_client tcp_client.c
-./tcp_client 127.0.0.1 19
-```where i
-
-Port 19 is commonly disabled. Use only the instructor-provided lab host or a
-local test service.
-
-## 2. TCP concurrent echo service on a user-defined port
-
-The server forks a child process for each accepted client. Build both programs:
-
-```sh
-gcc -Wall -Wextra -o tcp_echo_concurrent_server tcp_echo_concurrent_server.c
-gcc -Wall -Wextra -o tcp_client tcp_client.c
-```
-
-Start the server and run several clients from separate terminals:
-
-```sh
-./tcp_echo_concurrent_server 127.0.0.1 5085
-./tcp_client 127.0.0.1 5085 hello
-```
-
-Each child handles its own connection while the parent returns to `accept()`.
-Stop the server with Ctrl+C.
-
 ## 3. Packet Tracer: Configure a DNS server
 
 **Devices:** one Cisco 2960 switch, three PCs, and two Server-PT devices. Use
@@ -61,6 +25,3 @@ Server0 (DNS) to Fa0/4, and Server1 (web) to Fa0/5.
 7. Switch to Simulation mode, clear old events, request `http://www.mjcet.com`,
    then use Capture/Forward to observe the DNS query to Server0, its response,
    and the subsequent HTTP traffic to Server1.
-
-**Result:** clients resolve the configured domain to `192.168.1.3` and can
-reach the web server by name.

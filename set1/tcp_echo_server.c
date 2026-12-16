@@ -87,3 +87,8 @@ int main(int argc, char **argv)
         close(client);
     }
 }
+/*gcc client.c -o client
+./client 127.0.0.1 5000
+
+gcc server.c -o server
+./server 127.0.0.1 5000*/

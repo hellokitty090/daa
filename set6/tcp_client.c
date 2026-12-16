@@ -69,13 +69,13 @@ int main(int argc, char **argv)
         }
     }
     while (total < sizeof(reply) &&
-           (count = recv(sock, reply, sizeof(reply), 0)) > 0) {
+    (count = recv(sock, reply, sizeof(reply), 0)) > 0) {
         fwrite(reply, 1, (size_t)count, stdout);
         total += (size_t)count;
     }
     if (count < 0) {
         if (argc != 3 || total == 0 ||
-            (errno != EAGAIN && errno != EWOULDBLOCK)) {
+        (errno != EAGAIN && errno != EWOULDBLOCK)) {
             perror("recv");
             close(sock);
             return 1;

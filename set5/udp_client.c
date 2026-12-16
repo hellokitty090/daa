@@ -47,7 +47,7 @@ int main(int argc, char **argv)
         return 1;
     }
     if (sendto(sock, message, strlen(message), 0,
-               (struct sockaddr *)&server, sizeof(server)) < 0) {
+    (struct sockaddr *)&server, sizeof(server)) < 0) {
         perror("sendto");
         close(sock);
         return 1;

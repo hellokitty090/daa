@@ -1,40 +1,3 @@
-# Computer Networks Lab - Set 4
-
-> The C socket programs use POSIX APIs; compile and run them in Linux or WSL.
-
-## 1. TCP daytime client on the well-known port
-
-The client connects to the TCP Daytime service (port 13) and prints the
-server's response. Save the source as `tcp_client.c`.
-
-```sh
-gcc -Wall -Wextra -o tcp_client tcp_client.c
-./tcp_client 127.0.0.1 13
-```
-
-Port 13 is often disabled. Use only the instructor-provided lab host or a local
-test service.
-
-## 2. UDP echo service on a user-defined port
-
-Build the client and server:
-
-```sh
-gcc -Wall -Wextra -o udp_client udp_client.c
-gcc -Wall -Wextra -o udp_echo_server udp_echo_server.c
-```
-
-In one terminal:
-
-```sh
-./udp_echo_server 127.0.0.1 5083
-```
-
-In another:
-
-```sh
-./udp_client 127.0.0.1 5083 hello
-```
 
 ## 3. Packet Tracer: LAN using a switch
 
@@ -63,7 +26,3 @@ straight-through cables.
 
 6. In Simulation mode, ping PC1 from PC0 and use Capture/Forward to observe
    the frames.
-
-**Observation/result:** the switch learns source MAC addresses. It initially
-floods a frame if its destination MAC is unknown; after learning, it forwards
-frames to the appropriate port. All PCs should successfully ping one another.
